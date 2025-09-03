@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestPro - Investment Platform</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #2a5298;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #2a5298;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .user-info {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #2a5298;
+        }
+
+        .stat-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2a5298;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .action-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .action-card h3 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .action-btn.withdraw {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .history-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .history-section h3 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background 0.3s;
+        }
+
+        .transaction-item:hover {
+            background: rgba(42, 82, 152, 0.05);
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-type {
+            font-weight: bold;
+        }
+
+        .transaction-type.deposit {
+            color: #27ae60;
+        }
+
+        .transaction-type.withdrawal {
+            color: #e74c3c;
+        }
+
+        .transaction-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #f39c12;
+            color: white;
+        }
+
+        .status-approved {
+            background: #27ae60;
+            color: white;
+        }
+
+        .status-rejected {
+            background: #e74c3c;
+            color: white;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-header {
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .pending-requests {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .request-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .request-info {
+            flex-grow: 1;
+        }
+
+        .request-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .approve-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reject-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .modal h3 {
+            color: #2a5298;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .referral-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .referral-code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2a5298;
+            border: 2px dashed #2a5298;
+            margin: 15px 0;
+        }
+
+        .copy-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login/Register Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-chart-line"></i> InvestPro</h1>
+                <p>Your trusted investment platform</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                
+                <div id="registerFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="referralCode">Referral Code (Optional)</label>
+                        <input type="text" id="referralCode" placeholder="Enter referral code">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn" id="authBtn">Login</button>
+            </form>
+            
+            <div class="toggle-link" id="toggleAuth">
+                Don't have an account? Register here
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="userDashboard" class="dashboard">
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-chart-line"></i> InvestPro Dashboard</h1>
+                <div class="user-info">
+                    <span id="welcomeUser">Welcome, User</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Total Balance</h3>
+                    <div class="stat-value" id="totalBalance">₱0.00</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Monthly Dividend</h3>
+                    <div class="stat-value" id="monthlyDividend">₱0.00</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Referrals</h3>
+                    <div class="stat-value" id="referralCount">0</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Available to Withdraw</h3>
+                    <div class="stat-value" id="availableWithdraw">₱0.00</div>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+                <div class="action-card">
+                    <h3><i class="fas fa-plus-circle"></i> Make Deposit</h3>
+                    <div class="form-group">
+                        <input type="number" id="depositAmount" placeholder="Enter amount" min="1">
+                    </div>
+                    <button class="action-btn" onclick="makeDeposit()">
+                        <i class="fas fa-arrow-up"></i> Deposit
+                    </button>
+                </div>
+                
+                <div class="action-card">
+                    <h3><i class="fas fa-money-bill-wave"></i> Request Withdrawal</h3>
+                    <div class="form-group">
+                        <input type="number" id="withdrawAmount" placeholder="Enter amount" min="1">
+                    </div>
+                    <button class="action-btn withdraw" onclick="requestWithdrawal()">
+                        <i class="fas fa-arrow-down"></i> Withdraw
+                    </button>
+                </div>
+            </div>
+
+            <div class="referral-section">
+                <h3><i class="fas fa-share-alt"></i> Your Referral Program</h3>
+                <p>Invite friends and earn 5% commission on their deposits!</p>
+                <div class="referral-code" id="userReferralCode">REF123456</div>
+                <button class="copy-btn" onclick="copyReferralCode()">
+                    <i class="fas fa-copy"></i> Copy Code
+                </button>
+            </div>
+
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Transaction History</h3>
+                <div id="transactionHistory">
+                    <div class="transaction-item">
+                        <div>
+                            <div class="transaction-type deposit">Deposit</div>
+                            <small>2024-01-15</small>
+                        </div>
+                        <div>
+                            <strong>₱1,000.00</strong>
+                            <span class="transaction-status status-approved">Approved</span>
+                        </div>
+                    </div>
+                    <div class="transaction-item">
+                        <div>
+                            <div class="transaction-type withdrawal">Dividend Withdrawal</div>
+                            <small>2024-01-10</small>
+                        </div>
+                        <div>
+                            <strong>₱50.00</strong>
+                            <span class="transaction-status status-pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard admin-panel">
+        <div class="container">
+            <div class="admin-header">
+                <h1><i class="fas fa-user-shield"></i> Admin Panel</h1>
+                <p>Manage withdrawal requests and platform operations</p>
+                <button class="logout-btn" onclick="logout()" style="margin-top: 15px;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <div class="pending-requests">
+                <h3><i class="fas fa-clock"></i> Pending Withdrawal Requests</h3>
+                <div id="pendingRequests">
+                    <div class="request-item">
+                        <div class="request-info">
+                            <strong>John Doe</strong> - john@example.com<br>
+                            <small>Requested: ₱250.00 on 2024-01-15</small>
+                        </div>
+                        <div class="request-actions">
+                            <button class="approve-btn" onclick="approveRequest('req1')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="reject-btn" onclick="rejectRequest('req1')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="request-item">
+                        <div class="request-info">
+                            <strong>Jane Smith</strong> - jane@example.com<br>
+                            <small>Requested: ₱150.00 on 2024-01-14</small>
+                        </div>
+                        <div class="request-actions">
+                            <button class="approve-btn" onclick="approveRequest('req2')">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="reject-btn" onclick="rejectRequest('req2')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Total Users</h3>
+                    <div class="stat-value">147</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Total Deposits</h3>
+                    <div class="stat-value">₱47,500</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-money-check-alt"></i>
+                    <h3>Pending Withdrawals</h3>
+                    <div class="stat-value">₱2,400</div>
+                </div>
+                
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Monthly Profit Paid</h3>
+                    <div class="stat-value">₱1,850</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('depositModal')">&times;</button>
+            <h3>Deposit Confirmation</h3>
+            <p>Your deposit has been processed successfully!</p>
+            <button class="btn" onclick="closeModal('depositModal')">OK</button>
+        </div>
+    </div>
+
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('withdrawModal')">&times;</button>
+            <h3>Withdrawal Request Submitted</h3>
+            <p>Your withdrawal request has been submitted and is pending admin approval.</p>
+            <button class="btn" onclick="closeModal('withdrawModal')">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // Global state management
+        let currentUser = null;
+        let users = [];
+        let transactions = [];
+        let withdrawalRequests = [];
+
+        // Initialize sample data
+        function initializeData() {
+            users = [
+                {
+                    id: 1,
+                    email: 'user@example.com',
+                    password: 'password',
+                    name: 'John Doe',
+                    balance: 5000,
+                    monthlyDividend: 250,
+                    referralCode: 'REF123456',
+                    referrals: 3,
+                    role: 'user'
+                },
+                {
+                    id: 2,
+                    email: 'admin@example.com',
+                    password: 'admin123',
+                    name: 'Admin User',
+                    role: 'admin'
+                }
+            ];
+
+            transactions = [
+                { id: 1, userId: 1, type: 'deposit', amount: 1000, date: '2024-01-15', status: 'approved' },
+                { id: 2, userId: 1, type: 'withdrawal', amount: 50, date: '2024-01-10', status: 'pending' }
+            ];
+
+            withdrawalRequests = [
+                { id: 'req1', userId: 1, userName: 'John Doe', userEmail: 'john@example.com', amount: 250, date: '2024-01-15', status: 'pending' },
+                { id: 'req2', userId: 3, userName: 'Jane Smith', userEmail: 'jane@example.com', amount: 150, date: '2024-01-14', status: 'pending' }
+            ];
+        }
+
+        // Authentication functions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const isRegistering = document.getElementById('authBtn').textContent === 'Register';
+            
+            if (isRegistering) {
+                register(email, password);
+            } else {
+                login(email, password);
+            }
+        });
+
+        function login(email, password) {
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                document.getElementById('loginPage').style.display = 'none';
+                
+                if (user.role === 'admin') {
+                    document.getElementById('adminDashboard').style.display = 'block';
+                    loadAdminData();
+                } else {
+                    document.getElementById('userDashboard').style.display = 'block';
+                    loadUserDashboard();
+                }
+            } else {
+                alert('Invalid email or password');
+            }
+        }
+
+        function register(email, password) {
+            const fullName = document.getElementById('fullName').value;
+            const referralCode = document.getElementById('referralCode').value;
+            
+            if (users.find(u => u.email === email)) {
+                alert('User already exists');
+                return;
+            }
+            
+            const newUser = {
+                id: users.length + 1,
+                email: email,
+                password: password,
+                name: fullName,
+                balance: 0,
+                monthlyDividend: 0,
+                referralCode: 'REF' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                referrals: 0,
+                role: 'user'
+            };
+            
+            users.push(newUser);
+            
+            // Handle referral bonus
+            if (referralCode) {
+                const referrer = users.find(u => u.referralCode === referralCode);
+                if (referrer) {
+                    referrer.referrals += 1;
+                }
+            }
+            
+            alert('Registration successful! Please login.');
+            toggleAuthMode();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('userDashboard').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'none';
+            document.getElementById('loginPage').style.display = 'block';
+            
+            // Reset form
+            document.getElementById('loginForm').reset();
+        }
+
+        function toggleAuthMode() {
+            const authBtn = document.getElementById('authBtn');
+            const toggleLink = document.getElementById('toggleAuth');
+            const registerFields = document.getElementById('registerFields');
+            
+            if (authBtn.textContent === 'Login') {
+                authBtn.textContent = 'Register';
+                toggleLink.textContent = 'Already have an account? Login here';
+                registerFields.style.display = 'block';
+            } else {
+                authBtn.textContent = 'Login';
+                toggleLink.textContent = 'Don\'t have an account? Register here';
+                registerFields.style.display = 'none';
+            }
+        }
+
+        // User dashboard functions
+        function loadUserDashboard() {
+            document.getElementById('welcomeUser').textContent = `Welcome, ${currentUser.name}`;
+            document.getElementById('totalBalance').textContent = `₱${currentUser.balance.toLocaleString()}`;
+            document.getElementById('monthlyDividend').textContent = `₱${currentUser.monthlyDividend.toLocaleString()}`;
+            document.getElementById('referralCount').textContent = currentUser.referrals;
+            document.getElementById('availableWithdraw').textContent = `₱${currentUser.monthlyDividend.toLocaleString()}`;
+            document.getElementById('userReferralCode').textContent = currentUser.referralCode;
+            
+            loadTransactionHistory();
+        }
+
+        function loadTransactionHistory() {
+            const userTransactions = transactions.filter(t => t.userId === currentUser.id);
+            const historyContainer = document.getElementById('transactionHistory');
+            
+            historyContainer.innerHTML = userTransactions.map(transaction => `
+                <div class="transaction-item">
+                    <div>
+                        <div class="transaction-type ${transaction.type}">${transaction.type.charAt(0).toUpperCase() + transaction.type.slice(1)}</div>
+                        <small>${transaction.date}</small>
+                    </div>
+                    <div>
+                        <strong>$${transaction.amount.toLocaleString()}</strong>
+                        <span class="transaction-status status-${transaction.status}">${transaction.status.charAt(0).toUpperCase() + transaction.status.slice(1)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function makeDeposit() {
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            // Add to user balance
+            currentUser.balance += amount;
+            
+            // Calculate monthly dividend (5% of deposit)
+            const dividendIncrease = amount * 0.05;
+            currentUser.monthlyDividend += dividendIncrease;
+            
+            // Add transaction record
+            transactions.push({
+                id: transactions.length + 1,
+                userId: currentUser.id,
+                type: 'deposit',
+                amount: amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'approved'
+            });
+            
+            // Reset form and update dashboard
+            document.getElementById('depositAmount').value = '';
+            loadUserDashboard();
+            showModal('depositModal');
+        }
+
+        function requestWithdrawal() {
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            
+            if (amount > currentUser.monthlyDividend) {
+                alert('Insufficient available balance for withdrawal');
+                return;
+            }
+            
+            // Add withdrawal request
+            const requestId = 'req' + (withdrawalRequests.length + 1);
+            withdrawalRequests.push({
+                id: requestId,
+                userId: currentUser.id,
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                amount: amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'pending'
+            });
+            
+            // Add transaction record
+            transactions.push({
+                id: transactions.length + 1,
+                userId: currentUser.id,
+                type: 'withdrawal',
+                amount: amount,
+                date: new Date().toISOString().split('T')[0],
+                status: 'pending'
+            });
+            
+            // Reset form and update dashboard
+            document.getElementById('withdrawAmount').value = '';
+            loadUserDashboard();
+            showModal('withdrawModal');
+        }
+
+        function copyReferralCode() {
+            const referralCode = document.getElementById('userReferralCode').textContent;
+            navigator.clipboard.writeText(referralCode).then(() => {
+                alert('Referral code copied to clipboard!');
+            });
+        }
+
+        // Admin functions
+        function loadAdminData() {
+            loadPendingRequests();
+        }
+
+        function loadPendingRequests() {
+            const pendingContainer = document.getElementById('pendingRequests');
+            const pending = withdrawalRequests.filter(r => r.status === 'pending');
+            
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = '<p>No pending withdrawal requests.</p>';
+                return;
+            }
+            
+            pendingContainer.innerHTML = pending.map(request => `
+                <div class="request-item" id="request-${request.id}">
+                    <div class="request-info">
+                        <strong>${request.userName}</strong> - ${request.userEmail}<br>
+                        <small>Requested: ${request.amount.toLocaleString()} on ${request.date}</small>
+                    </div>
+                    <div class="request-actions">
+                        <button class="approve-btn" onclick="approveRequest('${request.id}')">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                        <button class="reject-btn" onclick="rejectRequest('${request.id}')">
+                            <i class="fas fa-times"></i> Reject
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function approveRequest(requestId) {
+            const request = withdrawalRequests.find(r => r.id === requestId);
+            if (!request) return;
+            
+            // Update request status
+            request.status = 'approved';
+            
+            // Update user's available dividend
+            const user = users.find(u => u.id === request.userId);
+            if (user) {
+                user.monthlyDividend -= request.amount;
+            }
+            
+            // Update transaction status
+            const transaction = transactions.find(t => 
+                t.userId === request.userId && 
+                t.amount === request.amount && 
+                t.type === 'withdrawal' && 
+                t.status === 'pending'
+            );
+            if (transaction) {
+                transaction.status = 'approved';
+            }
+            
+            // Remove from DOM and reload
+            document.getElementById(`request-${requestId}`).remove();
+            loadPendingRequests();
+            
+            alert('Withdrawal request approved successfully!');
+        }
+
+        function rejectRequest(requestId) {
+            const request = withdrawalRequests.find(r => r.id === requestId);
+            if (!request) return;
+            
+            // Update request status
+            request.status = 'rejected';
+            
+            // Update transaction status
+            const transaction = transactions.find(t => 
+                t.userId === request.userId && 
+                t.amount === request.amount && 
+                t.type === 'withdrawal' && 
+                t.status === 'pending'
+            );
+            if (transaction) {
+                transaction.status = 'rejected';
+            }
+            
+            // Remove from DOM and reload
+            document.getElementById(`request-${requestId}`).remove();
+            loadPendingRequests();
+            
+            alert('Withdrawal request rejected.');
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Event listeners
+        document.getElementById('toggleAuth').addEventListener('click', toggleAuthMode);
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize the application
+        initializeData();
+
+        // Auto-generate monthly dividends (simulation)
+        setInterval(() => {
+            users.forEach(user => {
+                if (user.role === 'user' && user.balance > 0) {
+                    // Add monthly dividend based on balance (5% monthly)
+                    const monthlyDividend = user.balance * 0.05;
+                    user.monthlyDividend += monthlyDividend;
+                    
+                    // Update dashboard if current user
+                    if (currentUser && currentUser.id === user.id) {
+                        loadUserDashboard();
+                    }
+                }
+            });
+        }, 30000); // Update every 30 seconds for demo purposes
+    </script>
+</body>
+</html>
